@@ -17,3 +17,6 @@ In `Settings > Secretes and Variables > Actions` create a `New Repository Secret
 `DOKKU_SSH_PRIVATE_KEY` is the ssh key for github to push to my server. Open the private `dokku` key and copy everything.
 
 This Reference helped a lot https://dokku.com/docs/deployment/continuous-integration/github-actions/
+
+## Subdomains
+Subdomains with `-` characters don't seem to work. It's fine in app names but will fail if used as a subdomain. By default the app name is set as the subdomain. 
