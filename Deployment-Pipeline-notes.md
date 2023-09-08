@@ -22,7 +22,11 @@ This Reference helped a lot https://dokku.com/docs/deployment/continuous-integra
 ## Lets Encrypt
 Set the DOKKU_LETSENCRYPT_EMAIL environment variable to the email for Let’s Encrypt:
 
+_deprecated command_
 `dokku config:set app-name-example DOKKU_LETSENCRYPT_EMAIL=me@emailprovider.com`
+
+`dokku letsencrypt:set app-name-example email <e-mail-address-here>`
+
 
 Add the application and domain (I get this step for free unless I want to change the domain name):
 
@@ -40,7 +44,10 @@ Run this as a cron job so the certificate will renew automatically:.
 Subdomains with `-` characters don't seem to work. It's fine in app names but will fail if used as a subdomain. By default the app name is set as the subdomain. If you change the subdomain rerun the Lets Encrypt steps
 
 ## A/AAAA Record
-Log in to the domains web managment
+Setting a Wild card AAAA record as `*` seems to work for all apps. 
+
+_If you have issues _
+Log in to the domains web management
 
 Add the new subdomain as an a/aaaa record.
 
