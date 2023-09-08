@@ -7,7 +7,7 @@ Make sure VHOST is enabled.
 
 `dokku domains:enable app-example-name`
 
-# Github Actions
+## Github Actions
 Use the Github actions on this project as a template
 
 In `Settings > Secretes and Variables > Actions` create a `New Repository Secret`
@@ -18,5 +18,29 @@ In `Settings > Secretes and Variables > Actions` create a `New Repository Secret
 
 This Reference helped a lot https://dokku.com/docs/deployment/continuous-integration/github-actions/
 
+
+## Lets Encrypt
+Set the DOKKU_LETSENCRYPT_EMAIL environment variable to the email for Let’s Encrypt:
+
+`dokku config:set app-name-example DOKKU_LETSENCRYPT_EMAIL=me@emailprovider.com`
+
+Add the application and domain:
+
+dokku domains:add app-name-example new-domain.my-web-url.net
+
+Create the SSL certificate. NGINX will automatically start serving the application over HTTPS on port 443:
+
+ dokku letsencrypt:enable app-name-example
+
+Run this as a cron job so the certificate will renew automatically:.
+
+dokku letsencrypt:cron-job --add
+
 ## Subdomains
-Subdomains with `-` characters don't seem to work. It's fine in app names but will fail if used as a subdomain. By default the app name is set as the subdomain. 
+Subdomains with `-` characters don't seem to work. It's fine in app names but will fail if used as a subdomain. By default the app name is set as the subdomain. If you change the subdomain rerun the Lets Encrypt steps
+
+## A/AAAA Record
+Log in to the domains web managment
+
+Add the new subdomain as an a/aaaa record.
+
