@@ -24,7 +24,7 @@ Set the DOKKU_LETSENCRYPT_EMAIL environment variable to the email for Let’s En
 
 `dokku config:set app-name-example DOKKU_LETSENCRYPT_EMAIL=me@emailprovider.com`
 
-Add the application and domain:
+Add the application and domain (I get this step for free unless I want to change the domain name):
 
 `dokku domains:add app-name-example new-domain.my-web-url.net`
 
