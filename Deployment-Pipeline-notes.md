@@ -26,15 +26,15 @@ Set the DOKKU_LETSENCRYPT_EMAIL environment variable to the email for Let’s En
 
 Add the application and domain:
 
-dokku domains:add app-name-example new-domain.my-web-url.net
+`dokku domains:add app-name-example new-domain.my-web-url.net`
 
 Create the SSL certificate. NGINX will automatically start serving the application over HTTPS on port 443:
 
- dokku letsencrypt:enable app-name-example
+`dokku letsencrypt:enable app-name-example`
 
 Run this as a cron job so the certificate will renew automatically:.
 
-dokku letsencrypt:cron-job --add
+`dokku letsencrypt:cron-job --add`
 
 ## Subdomains
 Subdomains with `-` characters don't seem to work. It's fine in app names but will fail if used as a subdomain. By default the app name is set as the subdomain. If you change the subdomain rerun the Lets Encrypt steps
